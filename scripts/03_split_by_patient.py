@@ -1,0 +1,92 @@
+import csv
+import os
+import shutil
+from collections import Counter
+
+IMAGES_DIR = "Groupe_02_ACR5/images"
+LABELS_DIR = "Groupe_02_ACR5/labels"
+CSV_PATH = "Groupe_02_ACR5/annotations.csv"
+SPLIT_DIR = "Groupe_02_ACR5/split"
+
+# Repartition equilibree sur les 9 patientes (~73% / ~13% / ~14%)
+PATIENT_SPLIT = {
+    "train": ["23", "9", "4", "19", "3", "1"],
+    "val":   ["24"],
+    "test":  ["25", "5"],
+}
+
+
+def get_split_for_patient(pid):
+    for split_name, pids in PATIENT_SPLIT.items():
+        if str(pid) in pids:
+            return split_name
+    raise ValueError(f"Patiente {pid} non assignee a un split !")
+
+
+def main():
+    # Verifier qu'aucune patiente n'est dans deux splits differents
+    seen = set()
+    for split_name, pids in PATIENT_SPLIT.items():
+        for pid in pids:
+            if pid in seen:
+                raise ValueError(f"DATA LEAKAGE : patiente {pid} presente dans plusieurs splits !")
+            seen.add(pid)
+
+    # Preparer les dossiers de sortie
+    for split_name in ["train", "val", "test"]:
+        os.makedirs(os.path.join(SPLIT_DIR, split_name, "images"), exist_ok=True)
+        os.makedirs(os.path.join(SPLIT_DIR, split_name, "labels"), exist_ok=True)
+
+    with open(CSV_PATH, encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames
+        rows = list(reader)
+
+    split_images = Counter()
+    split_boxes = Counter()
+    split_empty = Counter()
+    copied_labels = 0
+
+    for r in rows:
+        split_name = get_split_for_patient(r["patient_id"])
+        r["split"] = split_name
+
+        img_src = os.path.join(IMAGES_DIR, r["filename"])
+        img_dst = os.path.join(SPLIT_DIR, split_name, "images", r["filename"])
+        shutil.copy2(img_src, img_dst)
+
+        lbl_src = os.path.join(LABELS_DIR, r["label_file"])
+        lbl_dst = os.path.join(SPLIT_DIR, split_name, "labels", r["label_file"])
+        if os.path.exists(lbl_src):
+            shutil.copy2(lbl_src, lbl_dst)
+            copied_labels += 1
+
+        split_images[split_name] += 1
+        n_boxes = int(r["num_boxes"] or 0)
+        split_boxes[split_name] += n_boxes
+        if n_boxes == 0:
+            split_empty[split_name] += 1
+
+    # Sauvegarder la colonne 'split' dans annotations.csv
+    with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    total = sum(split_images.values())
+    print("=== Repartition Train / Val / Test (par patiente) ===")
+    for s in ["train", "val", "test"]:
+        n = split_images[s]
+        pct = 100 * n / total if total else 0
+        print(
+            f"  {s:<5} : patientes={PATIENT_SPLIT[s]} | "
+            f"images={n:>4} ({pct:>5.1f}%) | "
+            f"boites={split_boxes[s]:>4} | sans_lesion={split_empty[s]:>4}"
+        )
+
+    print(f"\nLabels copies : {copied_labels} / {total}")
+    print(f"Dossier cree  : {SPLIT_DIR}/")
+
+
+if __name__ == "__main__":
+    main()

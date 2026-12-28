@@ -1,0 +1,12 @@
+# Configuration Ultralytics YOLO - Groupe 02 (ACR5)
+# Les chemins train/val/test sont crees par scripts/03_split_by_patient.py
+
+path: ./Groupe_02_ACR5/split
+train: train/images
+val: val/images
+test: test/images
+
+# Classe unique de detection (ne pas confondre avec la categorie ACR5)
+nc: 1
+names:
+  0: lesion

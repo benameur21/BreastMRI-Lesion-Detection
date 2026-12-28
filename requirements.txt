@@ -1,0 +1,10 @@
+# Dépendances du projet (simples et standards)
+numpy
+pandas
+pillow
+matplotlib
+pyyaml
+torch
+torchvision
+ultralytics
+streamlit
