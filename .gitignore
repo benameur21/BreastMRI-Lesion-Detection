@@ -4,6 +4,7 @@ Groupe_02_ACR5/labels/
 Groupe_02_ACR5/cvat_annotations/
 Groupe_02_ACR5/overlays/
 Groupe_02_ACR5/split/
+Groupe_02_ACR5/cvat_upload_batches/
 *.zip
 *.jpg
 *.jpeg
