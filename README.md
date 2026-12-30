@@ -31,7 +31,9 @@ BreastMRI-Lesion-Detection/
 │   ├── 05_train_faster_rcnn.py            # Approach 2 (Faster R-CNN ResNet50-FPN)
 │   ├── 06_evaluate.py                     # Unified evaluation (P, R, mAP, IoU)
 │   └── 07_error_and_threshold_analysis.py # Error analysis, conf/IoU study & charts
-├── models/                  # Trained weights (.pt / .pth, ignored in Git)
+├── app/
+│   └── app.py                             # Interactive Gradio demo interface
+├── models/                                # Trained weights (.pt / .pth, ignored in Git)
 ├── outputs/                 # Metrics CSVs, charts & error overlays
 ├── requirements.txt
 └── .gitignore               # Blocks medical images/annotations from GitHub
@@ -105,6 +107,9 @@ python scripts/05_train_faster_rcnn.py --epochs 10 --batch 4
 python scripts/06_evaluate.py --split val
 python scripts/06_evaluate.py --split test
 python scripts/07_error_and_threshold_analysis.py
+
+# 5. Launch interactive Gradio demo
+python app/app.py
 ```
 
 ## Confidentiality
