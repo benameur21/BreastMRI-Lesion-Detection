@@ -6,4 +6,4 @@ pyyaml
 torch
 torchvision
 ultralytics
-streamlit
+gradio
