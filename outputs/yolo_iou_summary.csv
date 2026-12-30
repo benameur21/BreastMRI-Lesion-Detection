@@ -1,0 +1,5 @@
+model,split,precision,recall,mean_iou,tp,fp,fn
+yolo_baseline_best.pt,val,0.3033,0.2424,0.6668,64,147,200
+yolo_baseline_best.pt,test,0.2816,0.3129,0.6460,87,222,191
+yolo_improved_best.pt,val,0.8286,0.1098,0.6025,29,6,235
+yolo_improved_best.pt,test,0.3186,0.4928,0.6160,137,293,141
