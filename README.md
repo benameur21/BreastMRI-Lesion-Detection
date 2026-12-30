@@ -1,9 +1,12 @@
-# Breast MRI Lesion Detection — Group 02 (`ACR5`)
+# Breast MRI Lesion Detection 
 
-Semester Project N°4 — 5th Year Computer Engineering (Data Science)  
-**Author**: Islem Ben Ameur — Data & AI Engineer  
-**Deadline**: Friday, January 1, 2027  
-**Assigned category**: `ACR5` (2,041 grayscale breast MRI slices, 9 anonymized patients, dynamic phases `W0`–`W7`)
+Deep Learning object detection project for **localizing suspicious breast lesions in dynamic contrast-enhanced MRI slices** using bounding boxes and confidence scores.
+
+## Objectives
+- Build and quality-check an annotated ground-truth dataset from anonymized `ACR5` breast MRI slices (`2,041` grayscale images, `9` patients, dynamic phases `W0`–`W7`) with a single detection class: `lesion`.
+- Prevent Data Leakage through a strict **patient-level** Train / Validation / Test split.
+- Train, evaluate, and compare three Deep Learning detection approaches: **YOLOv8n (Baseline)**, **Faster R-CNN (ResNet50-FPN)**, and **YOLOv8s (Improved)**.
+- Analyze detection performance (`Precision`, `Recall`, `mAP@50`, `mAP@50:95`, `Mean IoU`), threshold sensitivity, and prediction errors.
 
 > **Disclaimer**: Academic prototype — does **not** replace a medical diagnosis.
 
