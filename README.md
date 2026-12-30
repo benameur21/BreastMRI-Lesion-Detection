@@ -116,4 +116,8 @@ python app/app.py
 Medical images, YOLO label files, and native CVAT exports are excluded via `.gitignore` and must never be pushed to a public repository.
 
 ---
-**Islem Ben Ameur** — Data Science & AI Engineer
+
+## Author
+
+**Islem Ben Ameur**  
+*Data Science & AI Engineer*
