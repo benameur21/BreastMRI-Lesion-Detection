@@ -1,4 +1,3 @@
-# Confidentialite : NE PAS publier les donnees medicales sur GitHub !
 Groupe_02_ACR5/images/
 Groupe_02_ACR5/labels/
 Groupe_02_ACR5/cvat_annotations/
@@ -10,7 +9,6 @@ Groupe_02_ACR5/cvat_upload_batches/
 *.jpeg
 *.png
 
-# Poids volumineux / caches Python
 models/*.pt
 models/*.pth
 runs/
@@ -19,3 +17,6 @@ __pycache__/
 .venv/
 venv/
 .env
+
+*.pt
+outputs/yolo/
